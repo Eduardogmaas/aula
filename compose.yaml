@@ -1,0 +1,19 @@
+services:
+  pagina-web:
+    image: httpd
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web:/usr/local/apache2/htdocs
+
+  pagina-alt:
+    image: httpd
+    ports:
+      - "8081:80"
+    volumes:
+      - ./web2:/usr/local/apache2/htdocs
+  
+  banco-de-dados:
+    image: postgres
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
